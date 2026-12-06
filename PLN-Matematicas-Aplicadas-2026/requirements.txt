@@ -1,17 +1,30 @@
-# Python 3.11. Para Qwen, utilizar un entorno con GPU.
+# Python 3.11 (recomendado).
+# Instalar con: python -m pip install -r requirements.txt
+# Los corpus NLTK y los modelos spaCy se descargan aparte (ver README.md).
+# Rangos de versiones: no equivalen a un entorno bloqueado o validado.
+
+# Entorno interactivo
 jupyterlab>=4,<5
 ipykernel>=6,<8
+
+# Cálculo científico y visualización
 numpy>=1.26,<2.3
 pandas>=2.1,<3
 scipy>=1.13,<1.17
 matplotlib>=3.8,<4
 seaborn>=0.13,<0.14
+
+# PLN clásico, corpus y representaciones
 scikit-learn>=1.5,<1.9
 nltk>=3.9.1,<4
 spacy>=3.8.4,<3.9
 vaderSentiment==3.3.2
 ucimlrepo>=0.0.7,<0.1
+
+# Redes neuronales (TensorFlow instala Keras como dependencia)
 gensim>=4.4,<5
+
+# Modelos generativos; para GPU, comprobar compatibilidad de PyTorch y CUDA
 tensorflow>=2.18,<2.22
 transformers>=4.56,<5
 torch>=2.5,<3

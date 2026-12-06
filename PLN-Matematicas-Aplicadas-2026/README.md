@@ -4,7 +4,21 @@
 
 El portafolio reúne prácticas sobre reconocimiento por reglas, preparación de texto, representación vectorial, clasificación y modelos neuronales. El recorrido conecta el código con tres preguntas matemáticas: qué información conserva una representación, cómo se mide la semejanza y qué conclusiones permite un experimento.
 
-## Índice
+## Objetivos de aprendizaje
+
+- Organizar los cuadernos del curso como un portafolio temático y reproducible.
+- Relacionar los algoritmos de PLN con teoría de conjuntos, álgebra lineal, probabilidad y optimización.
+- Comparar representaciones del texto, métricas de similitud, clasificadores y modelos neuronales, atendiendo a sus supuestos y limitaciones.
+- Interpretar los resultados experimentales mediante ejemplos, visualizaciones y argumentos matemáticos.
+
+## Tabla de contenidos
+
+- [Módulos e infografías](#módulos-e-infografías)
+- [Instalación y ejecución](#instalación-y-ejecución)
+- [Inventario de cuadernos y verificación](#inventario-y-verificación)
+- [Referencias y autoría](#referencias-y-autoría)
+
+## Módulos e infografías
 
 | Bloque | Infografía |
 |---|---|
@@ -19,6 +33,12 @@ El portafolio reúne prácticas sobre reconocimiento por reglas, preparación de
 
 ## Instalación y ejecución
 
+### Requisitos técnicos
+
+Python 3.11 (recomendado), Git, acceso a Internet para descargar modelos y corpus, y JupyterLab o VS Code con las extensiones Python y Jupyter. Para el laboratorio de Qwen se requiere un entorno con GPU compatible con CUDA y memoria suficiente para el modelo. Las versiones de las bibliotecas se especifican en [requirements.txt](requirements.txt).
+
+### Entorno local (JupyterLab o VS Code)
+
 En GitHub, copia la URL HTTPS del repositorio desde **Code**. En estos comandos, sustituye `URL_HTTPS` por esa dirección.
 
 ```bash
@@ -31,7 +51,8 @@ Activa el entorno con `source .venv/bin/activate` en macOS/Linux o `.venv\Script
 
 ```bash
 python -m pip install -r requirements.txt
-python -m nltk.downloader punkt punkt_tab stopwords movie_reviews
+python -m pip check
+python -m nltk.downloader punkt punkt_tab stopwords movie_reviews vader_lexicon
 python -m spacy download en_core_web_sm
 python -m spacy download es_core_news_md
 python -m jupyterlab
@@ -39,11 +60,26 @@ python -m jupyterlab
 
 En VS Code, selecciona el kernel de ese entorno, abre un cuaderno y ejecuta todas las celdas en orden. Los datos locales se leen desde `recursos/datos/`. La primera descarga de GloVe o Qwen requiere conexión a Internet y espacio para los pesos. El laboratorio de Qwen exige GPU con CUDA.
 
-En Colab, usa un entorno con GPU para Qwen. Clona el repositorio en `/content`, instala las dependencias del cuaderno y entra en la carpeta clonada con `%cd /content/PLN-Matematicas-Aplicadas-2026` antes de los bloques que leen datos locales. Abrir un cuaderno individual en Colab no copia los corpus.
+### Google Colab
+
+Para trabajar con Qwen, selecciona **Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU**. Abre el cuaderno correspondiente desde GitHub y ejecuta una celda de preparación antes de las prácticas (sustituye `URL_HTTPS` por la URL del repositorio):
+
+```python
+!git clone URL_HTTPS /content/PLN-Matematicas-Aplicadas-2026
+%cd /content/PLN-Matematicas-Aplicadas-2026
+```
+
+Instala las dependencias necesarias que no estén disponibles en Colab, consultando `requirements.txt`, y descarga los recursos de NLTK y los modelos de spaCy indicados arriba cuando el cuaderno los utilice. Evita sustituir indiscriminadamente las versiones de PyTorch y CUDA preinstaladas. Reinicia el entorno si una instalación lo requiere y comprueba que el directorio de trabajo siga siendo el correcto. Abrir un cuaderno individual en Colab no copia los corpus.
+
+### Datos, ejecución y conservación de resultados
+
+Consulta [recursos y procedencia de datos](recursos/README.md) antes de ejecutar prácticas que utilizan archivos externos. En cada cuaderno, selecciona el kernel adecuado, reinícialo, ejecuta todas las celdas en orden y guarda el archivo `.ipynb` con sus salidas, tablas y gráficas. No borres las salidas antes de publicar. Las ejecuciones con modelos descargables o entrenamiento neuronal pueden depender del entorno y de las semillas aleatorias; no se garantiza una reproducción idéntica de los resultados estocásticos.
+
+El estado de ejecución registrado en el inventario distingue los cuadernos ya ejecutados de aquellos cuya validación sigue pendiente.
 
 ## Inventario y verificación
 
-La tabla identifica qué ejecuciones se repitieron durante la preparación. Las salidas de clase se conservan como registro de la ejecución original. Las celdas corregidas que requieren una ejecución nueva se señalan por separado.
+La tabla recoge el estado de ejecución registrado durante la preparación del portafolio. Las salidas de clase se conservan como registro de la ejecución original. Las celdas corregidas que requieren una ejecución nueva se señalan por separado.
 
 | Módulo | Cuaderno | Archivo de origen | Verificación |
 |---|---|---|---|
@@ -69,5 +105,17 @@ La tabla identifica qué ejecuciones se repitieron durante la preparación. Las 
 Se encontraron tres cuadernos vacíos y una segunda versión del laboratorio de Qwen sin salidas. El índice conserva la versión de Qwen con los poemas. La comparación complementaria de CNN/RNN se distingue de las 17 actividades de clase recuperadas.
 
 ## Referencias y autoría
+
+### Referencias generales
+
+| Tema | Recurso de consulta |
+|---|---|
+| Fundamentos y preprocesamiento | [NLTK Book](https://www.nltk.org/book/), [documentación de spaCy](https://spacy.io/usage) |
+| Representación vectorial, clasificación y reducción dimensional | [Guía de usuario de scikit-learn](https://scikit-learn.org/stable/user_guide.html) |
+| Representaciones densas | [GloVe, Stanford NLP](https://nlp.stanford.edu/projects/glove/), [documentación de Gensim](https://radimrehurek.com/gensim/) |
+| Redes neuronales | [Documentación de Keras](https://keras.io/), [guías de TensorFlow](https://www.tensorflow.org/guide) |
+| Generación de texto | [Documentación de Transformers](https://huggingface.co/docs/transformers/), [Qwen](https://github.com/QwenLM) |
+
+### Procedencia y créditos
 
 Los README de cada módulo incluyen las lecturas correspondientes. La [procedencia de los corpus, modelos y datos](recursos/README.md) identifica los recursos externos. Los cuadernos provienen del material de clase aportado por el estudiante, salvo el complemento marcado en el índice. Las notas de ampliación, las fichas gráficas, la edición técnica y ese complemento se prepararon con asistencia de IA. Las ampliaciones y fichas de esta versión sirven como material de estudio para que el estudiante elabore la teoría, los comentarios analíticos y las infografías de autoría propia que exige la guía.
